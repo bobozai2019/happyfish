@@ -43,5 +43,6 @@ if (-not (Select-String -LiteralPath $regressionLog -Pattern '^PASS:' -Quiet -Er
 
 - 三项检查均须返回 `0`，各自的日志中均须没有以 `ERROR:` 或 `SCRIPT ERROR:` 开头的行。Godot 记录错误后仍可能返回 `0`。
 - 回归日志还须出现以 `PASS:` 开头的行。
-- 本地失败时先打开 `tmp/godot-headless/` 下对应的 `godot-import.log`、`godot-startup.log` 或 `godot-regression.log`。导入也可能更新已跟踪的 `logs/editor.log`，提交前用 `git status --short` 检查生成文件。
+- 本地失败时先打开 `tmp/godot-headless/` 下对应的 `godot-import.log`、`godot-startup.log` 或 `godot-regression.log`。根目录 `.gitignore` 会忽略此目录，日志可留在本地排查。
+- 导入也可能更新已跟踪的 `logs/editor.log`。提交前用 `git status --short` 和 `git diff -- logs/editor.log` 核对改动。若该文件在验收前干净，并且只有本次导入产生的未暂存变更，可用 `git restore --worktree -- logs/editor.log` 恢复。
 - GitHub 上打开 PR 的 **Checks**，进入 **Godot headless checks**，展开 **Import, start and test the project** 查看失败阶段的输出。CI 命令见 [Godot CI 工作流](../../.github/workflows/godot-ci.yml)。
